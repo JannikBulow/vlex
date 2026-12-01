@@ -661,6 +661,8 @@ namespace {}{}lexer
                 text.clear();
 
             SourceLocation end = mSourceLocation;
+            end.col++;
+            end.position++;
             return Token(std::move(text), TokenType::LineComment, start, end);
         }})", comment.open.length(), comment.open, comment.close.length(), comment.close);
             }
